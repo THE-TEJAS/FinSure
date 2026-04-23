@@ -3,7 +3,6 @@
 import { useTheme } from "next-themes";
 import { Sun, Moon, LogOut, Menu, PanelLeftClose, PanelLeft, Bell } from "lucide-react";
 import { useAuth } from "@/lib/auth";
-import { useEffect, useState } from "react";
 
 interface TopnavProps {
   onMenuClick: () => void;
@@ -12,15 +11,9 @@ interface TopnavProps {
 }
 
 export default function Topnav({ onMenuClick, onToggleCollapse, isCollapsed }: TopnavProps) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const { user, logout } = useAuth();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  
-  const currentTheme = theme === "system" ? "light" : theme;
+  const currentTheme = resolvedTheme ?? "light";
 
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-border/40 dark:border-white/5 bg-white/70 dark:bg-black/20 backdrop-blur-xl px-4 md:px-6 shrink-0 transition-colors">
@@ -42,7 +35,7 @@ export default function Topnav({ onMenuClick, onToggleCollapse, isCollapsed }: T
       </div>
 
       <div className="flex items-center gap-3 md:gap-5">
-        {mounted && (
+        {resolvedTheme && (
           <button
             onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border/40 dark:border-white/5 bg-black/5 dark:bg-white/5 text-foreground hover:bg-black/10 dark:hover:bg-white/10 transition-all"

@@ -33,8 +33,8 @@ export default function FdLedgerPage({ params }: { params: Promise<{ id: string 
       } else {
         toast.error("Failed to load FD details.");
       }
-    } catch (error: any) {
-      toast.error(error.message || "Failed to fetch FD details.");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to fetch FD details.");
     } finally {
       setLoading(false);
     }
@@ -58,8 +58,8 @@ export default function FdLedgerPage({ params }: { params: Promise<{ id: string 
       } else {
         toast.error("Failed to add deposit");
       }
-    } catch (error: any) {
-      toast.error(error.message || "Failed to add deposit");
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "Failed to add deposit");
     } finally {
       setAdding(false);
     }

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Plus, Search, Eye, Trash2, FileText, CheckCircle, Calculator } from "lucide-react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { loanApi, paymentApi, reportApi, Loan, LoanCalculation, Payment } from "@/lib/api";
+import { loanApi, paymentApi, reportApi, Loan, LoanCalculation, LoanLedgerReport, Payment } from "@/lib/api";
 import { toast } from "@/components/Toast";
 
 export default function LoanDetailPage() {
@@ -14,7 +14,7 @@ export default function LoanDetailPage() {
   const [loan, setLoan] = useState<Loan | null>(null);
   const [calc, setCalc] = useState<LoanCalculation | null>(null);
   const [payments, setPayments] = useState<Payment[]>([]);
-  const [ledgerData, setLedgerData] = useState<any>(null);
+  const [ledgerData, setLedgerData] = useState<LoanLedgerReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<"overview" | "ledger" | "payments">("overview");
 
@@ -178,7 +178,7 @@ export default function LoanDetailPage() {
                 </tr>
               </thead>
               <tbody>
-                {ledgerData.ledger.map((r: any, idx: number) => (
+                {ledgerData.ledger.map((r, idx: number) => (
                   <tr key={idx} className="transition-colors hover:bg-muted/30 border-b border-border last:border-0">
                     <td className="p-4 align-middle">{new Date(r.date).toLocaleDateString("en-IN")}</td>
                     <td style={{ color: r.payment > 0 ? "var(--text)" : "var(--text-muted)", fontWeight: r.payment > 0 ? 600 : 400 }}>{r.payment > 0 ? fmt(r.payment) : "-"}</td>

@@ -17,13 +17,9 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const { login, loading, token } = useAuth();
-  const { theme, setTheme, systemTheme } = useTheme();
-  
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const { resolvedTheme, setTheme } = useTheme();
 
-  const currentTheme = theme === 'system' ? systemTheme : theme;
-  const isDark = mounted && currentTheme === 'dark';
+  const isDark = resolvedTheme === "dark";
 
   useEffect(() => {
     if (!loading && token) router.replace("/dashboard");
@@ -121,12 +117,7 @@ export default function LoginPage() {
             {loading ? "Authenticating..." : "Sign In"}
           </button>
 
-          <p className="text-center text-sm text-muted-foreground mt-2">
-            New here?{" "}
-            <Link href="/register" className="font-semibold text-primary hover:underline">
-              Create an account
-            </Link>
-          </p>
+
         </form>
       </div>
     </div>

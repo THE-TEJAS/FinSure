@@ -69,7 +69,7 @@ export default function DashboardPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Overview</h1>
-          <p className="text-sm text-muted-foreground mt-1">Here's what's happening with your banking platform today.</p>
+          <p className="text-sm text-muted-foreground mt-1">Here&apos;s what&apos;s happening with your banking platform today.</p>
         </div>
         <div className="text-sm font-medium px-4 py-2 bg-card/50 border border-border backdrop-blur-sm rounded-lg shadow-sm flex items-center gap-2">
           <Activity className="h-4 w-4 text-primary" />
@@ -122,7 +122,7 @@ export default function DashboardPage() {
                       <Tooltip 
                         contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                         itemStyle={{ color: 'var(--foreground)', fontWeight: 500 }}
-                        formatter={(v: any) => fmtCurrency(Number(v))} 
+                        formatter={(v: number | string) => fmtCurrency(Number(v))} 
                       />
                       <Area type="monotone" dataKey="loanBalance" name="Balance" stroke="#8b5cf6" strokeWidth={3} fillOpacity={1} fill="url(#colorLoan)" activeDot={{ r: 6, strokeWidth: 0, fill: "#8b5cf6" }} />
                     </AreaChart>
@@ -155,7 +155,7 @@ export default function DashboardPage() {
                       <Tooltip 
                         contentStyle={{ backgroundColor: 'var(--card)', borderColor: 'var(--border)', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                         itemStyle={{ color: 'var(--foreground)', fontWeight: 500 }}
-                        formatter={(v: any) => fmtCurrency(Number(v))} 
+                        formatter={(v: number | string) => fmtCurrency(Number(v))} 
                       />
                     </PieChart>
                   </ResponsiveContainer>

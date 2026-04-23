@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, use } from "react";
-import { reportApi } from "@/lib/api";
+import { reportApi, type CustomerSummaryReport } from "@/lib/api";
 import { toast } from "@/components/Toast";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 export default function CustomerSummaryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const customerId = parseInt(id, 10);
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<CustomerSummaryReport | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -23,8 +23,8 @@ export default function CustomerSummaryPage({ params }: { params: Promise<{ id: 
       } else {
         toast("Failed to load customer summary");
       }
-    } catch (e: any) {
-      toast(e.message || "Failed", "error");
+    } catch (e: unknown) {
+      toast(e instanceof Error ? e.message : "Failed", "error");
     } finally {
       setLoading(false);
     }
@@ -47,14 +47,18 @@ export default function CustomerSummaryPage({ params }: { params: Promise<{ id: 
   if (!data) return <div className="empty-state">Customer not found.</div>;
 
   const totalLoans = data.loans.length;
-  const totalLoanAmount = data.loans.reduce((sum: number, l: any) => sum + Number(l.loan_amount || 0), 0);
-  const remainingLoanBalance = data.loans.reduce((sum: number, l: any) => sum + Number(l.remaining_balance || 0), 0);
-  const totalInterestPaid = data.loans.reduce((sum: number, l: any) => sum + Number(l.interest_paid || 0), 0);
+  const totalLoanAmount = data.loans.reduce((sum, l) => sum + Number(l.loan_amount || 0), 0);
+  const remainingLoanBalance = data.loans.reduce((sum, l) => sum + Number(l.remaining_balance || 0), 0);
+  const totalInterestPaid = data.loans.reduce((sum, l) => sum + Number(l.interest_paid || 0), 0);
 
   const totalFDs = data.fixedDeposits.length;
-  const totalFDDeposited = data.fixedDeposits.reduce((sum: number, f: any) => sum + Number(f.deposit_amount || 0), 0);
-  const totalFDEarned = data.fixedDeposits.reduce((sum: number, f: any) => sum + Number(f.interest_earned || 0), 0);
-  const totalFDMaturity = data.fixedDeposits.reduce((sum: number, f: any) => sum + Number(f.maturity_amount || 0), 0);
+  const totalFDDeposited = data.fixedDeposits.reduce((sum, f) => sum + Number(f.deposit_amount || 0), 0);
+  const totalFDEarned = data.fixedDeposits.reduce((sum, f) => {
+    const earned =
+      f.interest_earned ?? (Number(f.maturity_amount || 0) - Number(f.deposit_amount || 0));
+    return sum + Number(earned || 0);
+  }, 0);
+  const totalFDMaturity = data.fixedDeposits.reduce((sum, f) => sum + Number(f.maturity_amount || 0), 0);
 
   return (
     <div className="space-y-6">
@@ -153,7 +157,7 @@ export default function CustomerSummaryPage({ params }: { params: Promise<{ id: 
             <tbody>
               {data.fixedDeposits.length === 0 ? (
                 <tr><td colSpan={7} className="h-24 text-center text-muted-foreground">No fixed deposits found</td></tr>
-              ) : data.fixedDeposits.map((f: any) => (
+              ) : data.fixedDeposits.map((f) => (
                 <tr key={f.fd_id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                   <td className="p-4 align-middle font-medium">#{f.fd_id}</td>
                   <td className="p-4 align-middle capitalize">{f.deposit_type || f.interest_type}</td>

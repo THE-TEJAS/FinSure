@@ -183,7 +183,7 @@ export const loanApi = {
       `/loans/${id}/calculation`,
     ),
   addWithdrawal: (id: number, body: { amount: number; date: string }) =>
-    apiFetch<{ success: boolean; data: any }>(`/loans/${id}/withdrawals`, {
+    apiFetch<{ success: boolean; data: unknown }>(`/loans/${id}/withdrawals`, {
       method: "POST",
       body: JSON.stringify(body),
     }),
@@ -277,7 +277,7 @@ export const fdApi = {
       },
     ),
   addDeposit: (fdId: number, date: string, amount: number) =>
-    apiFetch<{ success: boolean; data: any }>(
+    apiFetch<{ success: boolean; data: unknown }>(
       `/fixed-deposits/${fdId}/deposits`,
       {
         method: "POST",
@@ -352,10 +352,39 @@ export const reportApi = {
       `customer_${customerId}_summary.pdf`,
     ),
   getCustomerSummaryJSON: (customerId: number) =>
-    apiFetch<{ success: boolean; data: any }>(
+    apiFetch<{ success: boolean; data: CustomerSummaryReport }>(
       `/reports/customer-summary/${customerId}`,
     ),
 };
+
+export interface CustomerSummaryReport {
+  customer: {
+    id: number;
+    name: string;
+    account_number: string;
+    phone?: string | null;
+    email?: string | null;
+  };
+  loans: {
+    loan_id: number;
+    loan_amount: number;
+    remaining_balance: number;
+    total_paid: number;
+    interest_type: string;
+    start_date: string;
+    interest_paid?: number;
+  }[];
+  fixedDeposits: {
+    fd_id: number;
+    deposit_type?: "FIXED" | "FLEXIBLE";
+    interest_type?: "simple" | "compound";
+    deposit_amount: number;
+    interest_earned: number;
+    maturity_amount: number;
+    maturity_date: string;
+    status: "Active" | "Matured";
+  }[];
+}
 
 export interface LoanLedgerReport {
   loan_id: number;

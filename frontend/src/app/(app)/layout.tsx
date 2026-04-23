@@ -12,17 +12,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { token, loading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const { theme, systemTheme } = useTheme();
-  
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     if (!loading && !token) router.replace("/login");
   }, [loading, token, router]);
 
-  const currentTheme = theme === 'system' ? systemTheme : theme;
-  const isDark = mounted && currentTheme === 'dark';
+  const isDark = resolvedTheme === "dark";
 
   if (loading) {
     return (
@@ -35,7 +31,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   if (!token) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
-        <p className="text-sm text-muted-foreground">Redirecting to loginâ€¦</p>
+        <p className="text-sm text-muted-foreground">Redirecting to login...</p>
       </div>
     );
   }
